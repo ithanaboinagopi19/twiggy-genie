@@ -16,7 +16,7 @@ from mcp.client.streamable_http import streamablehttp_client
 load_dotenv()
 
 MODEL = "gemini-3.5-flash-lite"
-MCP_URL = "http://127.0.0.1:8001/mcp"
+MCP_URL = os.getenv("MCP_URL", "http://127.0.0.1:8001/mcp")
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
@@ -25,8 +25,9 @@ app = FastAPI(title="Twiggy Genie Chat API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    os.getenv("FRONTEND_URL", ""),
     ],
     allow_credentials=True,
     allow_methods=["*"],

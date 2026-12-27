@@ -11,8 +11,8 @@ import axios from 'axios'
 import ReactMarkdown from 'react-markdown'
 import './message-markdown.css'
 
-const API_URL = 'http://127.0.0.1:8003'
-const BACKEND_URL = 'http://127.0.0.1:8000'
+const API_URL = import.meta.env.VITE_CHAT_API_URL || 'http://127.0.0.1:8003'
+const BACKEND_URL = import.meta.env.VITE_BACKEND_API_URL || 'http://127.0.0.1:8000'
 const USER_ID = 1
 
 const suggestions = [

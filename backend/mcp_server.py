@@ -14,8 +14,8 @@ API_BASE_URL = os.getenv(
 
 mcp = FastMCP(
     "Twiggy Genie Food Ordering",
-    host="127.0.0.1",
-    port=8001
+    host="0.0.0.0",
+    port=int(os.getenv("PORT", "8001"))
 )
 
 
@@ -210,6 +210,6 @@ def cancel_order(
 
 if __name__ == "__main__":
     print("Starting Twiggy Genie MCP server...")
-    print("MCP endpoint: http://127.0.0.1:8001/mcp")
+    print(f"MCP server running on port {os.getenv('PORT', '8001')}")
 
     mcp.run(transport="streamable-http")
