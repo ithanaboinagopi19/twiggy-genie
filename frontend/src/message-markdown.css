@@ -1,0 +1,31 @@
+.message-text p {
+  margin: 0 0 0.65rem;
+}
+
+.message-text p:last-child {
+  margin-bottom: 0;
+}
+
+.message-text ul,
+.message-text ol {
+  padding-left: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.message-text li {
+  margin: 0.3rem 0;
+}
+
+.message-text strong {
+  font-weight: 700;
+}
+
+.message-text h1,
+.message-text h2,
+.message-text h3 {
+  margin: 0.8rem 0 0.4rem;
+}
+
+.message-text code {
+  font-family: monospace;
+}
